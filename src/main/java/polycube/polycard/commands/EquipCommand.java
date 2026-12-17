@@ -37,7 +37,7 @@ public class EquipCommand extends PolyCommand {
     public LiteralArgumentBuilder<CommandSourceStack> getCommand(String name) {
         return super.getCommand(name).then(
                 Commands.argument("player", EntityArgument.player())
-                        .requires(src -> hasPermission(src, PermissionLevel.GAMEMASTERS))
+                        .requires(hasPermission(PermissionLevel.GAMEMASTERS))
                         .executes(cts -> {
                             var source = cts.getSource();
                             var viewer = source.getPlayer();

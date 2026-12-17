@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.ServerStatsCounter;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +26,7 @@ public class PhantomEffects extends CardEffects implements PlayerTickEventCallba
     public void onPlayerTick(MinecraftServer server, ServerPlayer player) {
         if (hasCardOrRarer(player, RarityLevel.COMMON)) {
             ServerStatsCounter stats = player.getStats();
-            int value = Mth.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
+            int value = Math.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
             int dayLength = 24000;
             var time = player.level().getDefaultClockTime() % dayLength;
             if (value >= dayLength && time >= 13000 && time < 23000) {

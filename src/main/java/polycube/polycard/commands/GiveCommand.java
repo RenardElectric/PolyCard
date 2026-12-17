@@ -1,6 +1,6 @@
 package polycube.polycard.commands;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -32,15 +32,15 @@ public class GiveCommand extends PolyCommand {
         return super.getCommand(name).then(
                 Commands.argument("player", EntityArgument.players())
                         .then(
-                                Commands.argument(CardGroupArgument.NAME, StringArgumentType.word())
-                                        .suggests(CardGroupArgument::suggestGroups)
+                                Commands.argument(CardGroupArgument.NAME, StringArgument.word())
+                                        .suggests(suggest(CardGroupArgument::suggestGroups))
                                         .then(
-                                                Commands.argument(CardTypeArgument.NAME, StringArgumentType.word())
-                                                        .suggests(CardTypeArgument::suggestCards)
+                                                Commands.argument(CardTypeArgument.NAME, StringArgument.word())
+                                                        .suggests(suggest(CardTypeArgument::suggestCards))
                                                         .executes(cts -> giveCard(cts, false))
                                                         .then(
-                                                                Commands.argument(RarityLevelArgument.NAME, StringArgumentType.word())
-                                                                        .suggests(RarityLevelArgument::suggestRarities)
+                                                                Commands.argument(RarityLevelArgument.NAME, StringArgument.word())
+                                                                        .suggests(suggest(RarityLevelArgument::suggestRarities))
                                                                         .executes(cts -> giveCard(cts, true))
                                                         )
                                         )
@@ -53,14 +53,14 @@ public class GiveCommand extends PolyCommand {
         var players = EntityArgument.getPlayers(cts, "player");
 
         if (CardGroupArgument.getType(cts).isEmpty()) {
-            source.sendFailure(textComponents.error("Invalid card group: " + StringArgumentType.getString(cts, CardGroupArgument.NAME)));
+            source.sendFailure(textComponents.error("Invalid card group: " + StringArgument.getString(cts, CardGroupArgument.NAME)));
             return 0;
         }
 
         var optionalCardType = CardTypeArgument.getType(cts);
 
         if (optionalCardType.isEmpty()) {
-            source.sendFailure(textComponents.error("Invalid card type: " + StringArgumentType.getString(cts, CardTypeArgument.NAME)));
+            source.sendFailure(textComponents.error("Invalid card type: " + StringArgument.getString(cts, CardTypeArgument.NAME)));
             return 0;
         }
         var cardType = optionalCardType.get();
@@ -71,7 +71,7 @@ public class GiveCommand extends PolyCommand {
             var optionalRarityLevel = RarityLevelArgument.getRarity(cts);
 
             if (optionalRarityLevel.isEmpty()) {
-                source.sendFailure(textComponents.error("Invalid rarity level: " + StringArgumentType.getString(cts, RarityLevelArgument.NAME)));
+                source.sendFailure(textComponents.error("Invalid rarity level: " + StringArgument.getString(cts, RarityLevelArgument.NAME)));
                 return 0;
             }
             rarityLevel = optionalRarityLevel.get();

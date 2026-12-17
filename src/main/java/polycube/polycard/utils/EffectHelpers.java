@@ -2,7 +2,6 @@ package polycube.polycard.utils;
 
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -31,7 +30,7 @@ public final class EffectHelpers {
     /// Keeps an effect active until the first server tick in which this method is not called.
     /// Multiple callers requesting the same effect and amplifier share one aggregate lease.
     public static void refreshPersistentEffect(LivingEntity entity, Holder<MobEffect> effect, int amplifier) {
-        int normalizedAmplifier = Mth.clamp(amplifier, MobEffectInstance.MIN_AMPLIFIER, MobEffectInstance.MAX_AMPLIFIER);
+        int normalizedAmplifier = Math.clamp(amplifier, MobEffectInstance.MIN_AMPLIFIER, MobEffectInstance.MAX_AMPLIFIER);
         var entityEffects = ACTIVE_EFFECTS.computeIfAbsent(entity, _ -> new HashMap<>());
         var effectState = entityEffects.computeIfAbsent(effect, _ -> new EffectState());
         var lease = effectState.byAmplifier.get(normalizedAmplifier);
@@ -445,7 +444,7 @@ public final class EffectHelpers {
         return newEffect;
     }
 
-    private static boolean containsManagedLayer(MobEffectInstance effect) {
+    private static boolean containsManagedLayer(@Nullable MobEffectInstance effect) {
         for (var instance = effect; instance != null; instance = instance.hiddenEffect) {
             if (validOwner(instance) != null) {
                 return true;

@@ -6,9 +6,6 @@ import net.minecraft.server.level.ServerPlayer;
 import polycube.polycard.card.CardType;
 import polycube.polycard.card.RarityLevel;
 
-import java.util.Optional;
-
-
 /// Callback for overriding the rarity level of a card equipped by a player.
 public interface CardProbabilityOverrideCallback {
     Event<CardProbabilityOverrideCallback> EVENT = EventFactory.createArrayBacked(
