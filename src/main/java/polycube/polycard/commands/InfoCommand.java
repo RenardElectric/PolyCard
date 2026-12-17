@@ -1,6 +1,6 @@
 package polycube.polycard.commands;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -25,11 +25,11 @@ public class InfoCommand extends PolyCommand {
     @Override
     public LiteralArgumentBuilder<CommandSourceStack> getCommand(String name) {
         return super.getCommand(name).then(
-                Commands.argument(CardGroupArgument.NAME, StringArgumentType.word())
-                        .suggests(CardGroupArgument::suggestGroups)
+                Commands.argument(CardGroupArgument.NAME, StringArgument.word())
+                        .suggests(suggest(CardGroupArgument::suggestGroups))
                         .then(
-                                Commands.argument(CardTypeArgument.NAME, StringArgumentType.word())
-                                        .suggests(CardTypeArgument::suggestCards)
+                                Commands.argument(CardTypeArgument.NAME, StringArgument.word())
+                                        .suggests(suggest(CardTypeArgument::suggestCards))
                                         .executes(this::execute)
                         )
         );
@@ -37,7 +37,7 @@ public class InfoCommand extends PolyCommand {
 
     protected int execute(CommandContext<CommandSourceStack> context) {
         if (CardGroupArgument.getType(context).isEmpty()) {
-            context.getSource().sendFailure(textComponents.error("Invalid card group: " + StringArgumentType.getString(context, CardGroupArgument.NAME)));
+            context.getSource().sendFailure(textComponents.error("Invalid card group: " + StringArgument.getString(context, CardGroupArgument.NAME)));
             return 0;
         }
 
@@ -55,7 +55,7 @@ public class InfoCommand extends PolyCommand {
             }
             context.getSource().sendSuccess(() -> message, false);
         } else {
-            context.getSource().sendFailure(textComponents.error("Invalid card type: " + StringArgumentType.getString(context, CardTypeArgument.NAME)));
+            context.getSource().sendFailure(textComponents.error("Invalid card type: " + StringArgument.getString(context, CardTypeArgument.NAME)));
             return 0;
         }
 

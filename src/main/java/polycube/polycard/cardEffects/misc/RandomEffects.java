@@ -153,7 +153,6 @@ public class RandomEffects extends CardEffects implements ServerTickEvents.EndTi
     private static class RandomAttribute implements Effect {
 
         private String operationName = "Unknown";
-        @SuppressWarnings("NullableProblems")
         private final Multimap<Holder<Attribute>, AttributeModifier> map = HashMultimap.create();
 
         @Override

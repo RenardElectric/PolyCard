@@ -1,7 +1,7 @@
 package polycube.polycard.commands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -34,15 +34,15 @@ public class TestCommand extends PolyCommand {
     @Override
     public LiteralArgumentBuilder<CommandSourceStack> getCommand(String name) {
         return super.getCommand(name).then(
-                Commands.argument(CardGroupArgument.NAME, StringArgumentType.word())
-                        .suggests(CardGroupArgument::suggestGroups)
+                Commands.argument(CardGroupArgument.NAME, StringArgument.word())
+                        .suggests(suggest(CardGroupArgument::suggestGroups))
                         .then(
-                                Commands.argument(CardTypeArgument.NAME, StringArgumentType.word())
-                                        .suggests(CardTypeArgument::suggestCards)
+                                Commands.argument(CardTypeArgument.NAME, StringArgument.word())
+                                        .suggests(suggest(CardTypeArgument::suggestCards))
                                         .executes(context -> execute(context, DEFAULT_ROLL_COUNT))
                                         .then(
-                                                Commands.argument("cardsNumber", IntegerArgumentType.integer(1, MAX_ROLL_COUNT))
-                                                        .executes(context -> execute(context, IntegerArgumentType.getInteger(context, "cardsNumber")))
+                                                Commands.argument("cardsNumber", IntegerArgument.integer(1, MAX_ROLL_COUNT))
+                                                        .executes(context -> execute(context, IntegerArgument.getInteger(context, "cardsNumber")))
                                         )
                         )
         );
@@ -50,13 +50,13 @@ public class TestCommand extends PolyCommand {
 
     private int execute(CommandContext<CommandSourceStack> context, int cardsNumber) {
         if (CardGroupArgument.getType(context).isEmpty()) {
-            context.getSource().sendFailure(textComponents.error("Invalid card group: " + StringArgumentType.getString(context, CardGroupArgument.NAME)));
+            context.getSource().sendFailure(textComponents.error("Invalid card group: " + StringArgument.getString(context, CardGroupArgument.NAME)));
             return 0;
         }
 
         var optionalCardType = CardTypeArgument.getType(context);
         if (optionalCardType.isEmpty()) {
-            context.getSource().sendFailure(textComponents.error("Invalid card type: " + StringArgumentType.getString(context, CardTypeArgument.NAME)));
+            context.getSource().sendFailure(textComponents.error("Invalid card type: " + StringArgument.getString(context, CardTypeArgument.NAME)));
             return 0;
         }
 

@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -154,7 +153,7 @@ public final class EndermiteEffects
         var random = player.getRandom();
         for (int i = 0; i < ESCAPE_TELEPORT_ATTEMPTS; i++) {
             double x = player.getX() + (random.nextDouble() - 0.5) * 2 * ESCAPE_TELEPORT_RANGE;
-            double y = Mth.clamp(player.getY() + random.nextInt(2 * ESCAPE_TELEPORT_RANGE) - ESCAPE_TELEPORT_RANGE, level.getMinY(), level.getMinY() + level.getLogicalHeight() - 1);
+            double y = Math.clamp(player.getY() + random.nextInt(2 * ESCAPE_TELEPORT_RANGE) - ESCAPE_TELEPORT_RANGE, level.getMinY(), level.getMinY() + level.getLogicalHeight() - 1);
             double z = player.getZ() + (random.nextDouble() - 0.5) * 2 * ESCAPE_TELEPORT_RANGE;
             if (cardTeleport(player, x, y, z)) {
                 return true;

@@ -126,7 +126,7 @@ public final class EquipmentGUI extends SimpleGui {
     }
 
     private Slot createEquipmentSlot(int slot) {
-        return new Slot(container, slot, 0, 0) {
+        return new Slot(container, slot, 0, 0, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return EquipmentGUI.this.container.canPlaceCard(getContainerSlot(), itemStack);
