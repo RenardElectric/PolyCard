@@ -268,8 +268,7 @@ Build artifacts are written to `build/libs/`. The GitHub Actions build follows t
 | `src/main/java/polycube/polycard`          | Server runtime, card definitions and effects, commands, events, GUIs, and persistence |
 | `src/client/java/polycube/polycard/client` | Data generation entrypoint and generated-model helpers                                |
 | `src/main/resources`                       | Fabric metadata, mixins, access widener, textures, models, and other packaged assets  |
-| `.github/workflows`                        | Build and release automation                                                          |
-| `.github/scripts`                          | Shared CI metadata, release, and summary scripts                                      |
+| `.github/workflows`                        | [minecraft-ci](https://github.com/RenardElectric/minecraft-ci) callers                |
 
 Before submitting a change, run both build commands above and confirm there are no errors.
 
