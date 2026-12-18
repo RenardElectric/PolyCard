@@ -22,7 +22,7 @@ import java.util.Map;
 public final class EffectHelpersGameTests {
     @GameTest(maxTicks = 30)
     public void persistentEffectLifecycle(GameTestHelper helper) {
-        EffectHelpers.clearPersistentEffectState();
+        // Other game tests share this server. Only clean up effects on our own entities.
         Zombie entity = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
 
         managedDisplayFlagsAreStable(helper, entity);
@@ -521,7 +521,6 @@ public final class EffectHelpersGameTests {
                     "The registered end-of-tick sweep must expire an unrefreshed lease");
             helper.assertTrue(restored.getDuration() < initialExternalDuration,
                     "A finite external effect must keep counting down while hidden");
-            EffectHelpers.clearPersistentEffectState();
             entity.removeAllEffects();
             helper.succeed();
         });

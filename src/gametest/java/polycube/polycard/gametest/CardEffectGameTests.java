@@ -44,6 +44,27 @@ public final class CardEffectGameTests {
     private static final IsTargetedEventCallback.TargetingConditionsData COMBAT_TARGETING =
             new IsTargetedEventCallback.TargetingConditionsData(true, 32.0D, true, false, null, true);
 
+    @GameTest(maxTicks = 40)
+    public void unequippingOnlyStopsThatPlayersNightVision(GameTestHelper helper) {
+        var first = GameTestSupport.player(helper);
+        var second = GameTestSupport.player(helper);
+        for (var player : List.of(first, second)) {
+            GameTestSupport.equip(helper, player, List.of(new Card(CardType.BAT, RarityLevel.RARE)));
+        }
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(first.hasEffect(MobEffects.NIGHT_VISION) && second.hasEffect(MobEffects.NIGHT_VISION),
+                    "Both card holders should have night vision");
+            GameTestSupport.equip(helper, first, List.of());
+            helper.runAfterDelay(25, () -> {
+                helper.assertTrue(!first.hasEffect(MobEffects.NIGHT_VISION), "Unequipping must stop night vision");
+                helper.assertTrue(second.hasEffect(MobEffects.NIGHT_VISION), "Other holders must keep night vision");
+                first.discard();
+                second.discard();
+                helper.succeed();
+            });
+        });
+    }
+
     @GameTest
     public void deterministicConsumableEffectsRespectEquippedRarity(GameTestHelper helper) {
         var beePlayer = GameTestSupport.player(helper);
