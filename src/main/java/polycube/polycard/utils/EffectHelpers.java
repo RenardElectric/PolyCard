@@ -23,7 +23,8 @@ import java.util.*;
 ///
 /// Written by GPT-5.6 Sol Ultra (It was too complicated for me sadly)
 public final class EffectHelpers {
-    private static final Map<LivingEntity, Map<Holder<MobEffect>, EffectState>> ACTIVE_EFFECTS = new WeakHashMap<>();
+    // Respawns can reuse entity IDs. Sweep each actual instance independently until its leases expire.
+    private static final Map<LivingEntity, Map<Holder<MobEffect>, EffectState>> ACTIVE_EFFECTS = new IdentityHashMap<>();
 
     private EffectHelpers() {}
 

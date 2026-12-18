@@ -27,6 +27,7 @@ public final class EffectHelpersGameTests {
 
         managedDisplayFlagsAreStable(helper, entity);
         stableRefreshAndExpiry(helper, entity);
+        reusedEntityId(helper);
         overlappingAmplifiers(helper, entity);
         interleavedManagedAndExternalAmplifiers(helper, entity);
         preExistingEffects(helper, entity);
@@ -87,6 +88,21 @@ public final class EffectHelpersGameTests {
         EffectHelpers.onEndServerTick();
         helper.assertTrue(entity.getEffect(MobEffects.RESISTANCE) == null,
                 "The effect must be removed on the first tick without a refresh");
+    }
+
+    private static void reusedEntityId(GameTestHelper helper) {
+        var original = new CountingZombie(helper);
+        var replacement = new CountingZombie(helper);
+        replacement.setId(original.getId());
+
+        EffectHelpers.refreshPersistentEffect(original, MobEffects.SPEED, 0);
+        EffectHelpers.onEndServerTick();
+        EffectHelpers.refreshPersistentEffect(replacement, MobEffects.SPEED, 0);
+        EffectHelpers.onEndServerTick();
+        helper.assertTrue(!original.hasEffect(MobEffects.SPEED), "Replacement must not refresh the old entity");
+        helper.assertTrue(replacement.hasEffect(MobEffects.SPEED), "Replacement must retain its own lease");
+        EffectHelpers.onEndServerTick();
+        helper.assertTrue(!replacement.hasEffect(MobEffects.SPEED), "Replacement's unrefreshed effect must expire");
     }
 
     private static void overlappingAmplifiers(GameTestHelper helper, Zombie entity) {
