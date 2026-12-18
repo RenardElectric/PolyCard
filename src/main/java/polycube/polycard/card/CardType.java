@@ -209,7 +209,7 @@ public enum CardType implements StringRepresentable {
             .addRarity(RarityLevel.LEGENDARY, 0.00002f, true, "Multiply the probability fo getting a card by " + LootEffects.PROBABILITY_MULTIPLIER + "x (does not apply to structure loots")
             .build()),
     RANDOM(CardDefinition.builder("random", "acquiring a card (this card replaces the card that was rolled)", CardGroup.MISC, RandomEffects::new)
-            .addRarity(RarityLevel.LEGENDARY, 0.002f, true, "Gives you a random effect or attribut each "+ decimalFormat(RandomEffects.TICK_INTERVAL/1200.0) + " minutes")
+            .addRarity(RarityLevel.LEGENDARY, 0.002f, true, "Gives you a random effect or attribute every " + decimalFormat(RandomEffects.TICK_INTERVAL/1200.0) + " minutes")
             .build());
 
     public static final Codec<CardType> CODEC = StringRepresentable.fromValues(CardType::values);
